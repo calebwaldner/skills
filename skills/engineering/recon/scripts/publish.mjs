@@ -12,6 +12,10 @@ import { loadPlan } from './plan.mjs';
 
 const START = '<!-- recon:start -->';
 const END = '<!-- recon:end -->';
+// Collapsed, so a long set doesn't bury the ticket. GitHub needs the blank line after <summary>
+// to render the markdown inside.
+const OPEN = `${START}\n<details>\n\n<summary>Design screenshots</summary>\n\n`;
+const CLOSE = `</details>\n\n${END}`;
 const PER_COMMAND = 50; // gh's limit on --attach
 const BODY_LIMIT = 65536; // GitHub's limit on an issue description
 
@@ -51,7 +55,7 @@ const withoutSection = body => {
 };
 const squeeze = text => text.replace(/\s+/g, ' ').trim();
 
-const section = `${START}\n## Design screenshots\n\n${markdown(shots)}${END}\n`;
+const section = `${OPEN}${markdown(shots)}${CLOSE}\n`;
 fs.writeFileSync(path.join(workdir, 'section.md'), section);
 
 const original = readBody();
@@ -76,11 +80,11 @@ for (let i = 0; i < shots.length; i += PER_COMMAND) {
   let next;
   if (i === 0) {
     kept = withoutSection(current);
-    next = `${kept.trimEnd()}\n\n${START}\n## Design screenshots\n\n${markdown(batch)}${END}\n`.trimStart();
+    next = `${kept.trimEnd()}\n\n${OPEN}${markdown(batch)}${CLOSE}\n`.trimStart();
   } else {
-    if (!current.includes(END)) throw new Error('the recon section vanished between uploads; someone is editing the ticket');
+    if (!current.includes(CLOSE)) throw new Error('the recon section changed or vanished between uploads; someone is editing the ticket');
     kept = withoutSection(current);
-    next = current.replace(END, () => `${markdown(batch, shots[i - 1].section)}${END}`);
+    next = current.replace(CLOSE, () => `${markdown(batch, shots[i - 1].section)}${CLOSE}`);
   }
   const bodyFile = path.join(workdir, 'body-next.md');
   fs.writeFileSync(bodyFile, next);

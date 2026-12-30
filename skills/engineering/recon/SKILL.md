@@ -76,7 +76,7 @@ Done when you have seen every picture show what its caption says, and every inve
 
 `node <this skill>/scripts/publish.mjs /tmp/recon-<n> <issue url>`
 
-It adds a `## Design screenshots` section to the end of the ticket's description, keeps everything already there, and downloads each image back to check it. `--dry-run` writes the section to `section.md` without posting. `--replace` swaps out the section an earlier recon posted, and is also how to recover from a run that failed part way. It recognizes only its own section; screenshots added any other way stay where they are.
+It adds a collapsed "Design screenshots" section to the end of the ticket's description, keeps everything already there, and downloads each image back to check it. `--dry-run` writes the section to `section.md` without posting. `--replace` swaps out the section an earlier recon posted, and is also how to recover from a run that failed part way. It recognizes only its own section; screenshots added any other way stay where they are.
 
 Done when it prints `VERIFIED`.
 
