@@ -37,6 +37,7 @@ npx skills remove design-handoff
 | `delegate-to-agents` | engineering | Staffs delegated work with specialists from The Agency catalog, installing missing agents after a yes, then hands execution to `delegate`. |
 | `work-local` | engineering | Work on coding tasks locally without committing changes, allowing for review and manual commit. |
 | `ai-ticket` | engineering | Triages an AI-written ticket — separates the problem from the generated proposal, verifies both against the code, and recommends an approach before anything is built. |
+| `recon` | engineering | Screenshots the design work in an HTML prototype, state by state, and posts the captioned set to its GitHub ticket. |
 
 ## Layout
 
