@@ -1,7 +1,6 @@
 ---
 name: simple-language
 description: Use simple language for what you're about to say.
-disable-model-invocation: true
 ---
 
 # Simple Language
