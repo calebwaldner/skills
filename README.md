@@ -38,6 +38,7 @@ npx skills remove design-handoff
 | `work-local` | engineering | Work on coding tasks locally without committing changes, allowing for review and manual commit. |
 | `ai-ticket` | engineering | Triages an AI-written ticket — separates the problem from the generated proposal, verifies both against the code, and recommends an approach before anything is built. |
 | `recon` | engineering | Screenshots the design work in an HTML prototype, state by state, and posts the captioned set to its GitHub ticket. |
+| `design-to-tickets` | engineering | Carries a design into the spec and each ticket that builds it, so a fresh session opens the pictures, reuses our components and patterns, and checks its work against the design. |
 
 ## Layout
 
