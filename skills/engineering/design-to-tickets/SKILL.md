@@ -15,7 +15,9 @@ Prototypes are usually made by AI, outside the codebase, without our component l
 - **Ours decides what the parts are made of and how they work**: our component library first, then the patterns our earlier features set, used as they are.
 - **The design decides everything else**: what is on the page, where it sits, its order, wording, icons and states. Where we have no part that fits, it decides that too, as close to the picture as possible.
 
-The exception is a design whose purpose is to change one of our components. There the design wins: the ticket says so under "Follow the pictures for", and names the shared component to update.
+**Ours means the current library.** A codebase can also hold an outdated one that is still in use on older screens. An outdated part is never a match, however well it fits, because each new use makes it harder to retire. In Stratus, current is `components/ui` and `components/common`, styled with `tu:` classes. Outdated is anything in `components/base`, even with `tu:` classes, and anything styled with `tw:`, even in `components/ui`; so open a part before you name it. The one exception is `SvgIcon`, which is current although it is in `base`.
+
+The exception to "ours first" is a design whose purpose is to change one of our components. There the design wins: the ticket says so under "Follow the pictures for", and names the shared component to update.
 
 ## How far to run
 
@@ -62,13 +64,15 @@ Done when no question is left open.
 
 ### 4. Match
 
-For every part the tickets will build, find what we already have. Include the states no picture shows, such as loading and errors; those follow our patterns too. Look through the component library, its docs, and the features built most recently; the repo's `CLAUDE.md` says where they are. Search by what a part does, since the prototype's name and look for it won't match ours. When several of ours fit, take the one our most recent builds use, and an older one only when nothing newer does the job.
+For every part the tickets will build, find what we already have. Include the states no picture shows, such as loading and errors; those follow our patterns too. Look through the component library, its docs, and the features built most recently; the repo's `CLAUDE.md` says where they are. Search by what a part does, since the prototype's name and look for it won't match ours. When several current ones fit, take the one our most recent builds use.
 
 Give each part one of:
 
 - **A component**, by name, with a feature that already uses it this way.
 - **A pattern**: the earlier feature to copy, for things bigger than a component, such as a page frame, a filter bar or a delete confirmation.
-- **New**: nothing fits, and the notes say what you looked at. When several tickets need the same new part, the first one to be built makes it shared, and the others name it as theirs to reuse. Separate sessions would otherwise each make their own.
+- **New**: nothing current fits, and the notes say what you looked at. When several tickets need the same new part, the first one to be built makes it shared, and the others name it as theirs to reuse. Separate sessions would otherwise each make their own.
+
+When only an outdated part does the job, ask the user whether to bring it into the current library or build a new one there. Name the outdated part in the ticket only as a reference for how it works.
 
 Done when every part in the notes has its match.
 
@@ -102,7 +106,7 @@ Reply with the tickets you equipped, the spec's list of differences, the parts m
 
 ### In each ticket
 
-The Design section goes between "What to build" and "Acceptance criteria", and Pictures goes last. Under "Parent", point to the spec for how it behaves and to the Design section for how it looks. Leave the pictures unfolded. Fill in every `<…>`, and keep the rest word for word, so every builder gets the same rules.
+The Design section goes between "What to build" and "Acceptance criteria", and Pictures goes last. Under "Parent", point to the spec for how it behaves and to the Design section for how it looks. Leave the pictures unfolded. Fill in every `<…>`, and keep the rest word for word, so every builder gets the same rules. Drop the words about an outdated library where the codebase has none.
 
 ````markdown
 ## Design
@@ -122,7 +126,7 @@ unzip -qo "$OUT/source.zip" -d "$OUT/source"
 
 The prototype was made outside this codebase, without our component library or the features we have already built. Translate it:
 
-1. **Use what we already have.** Where one of our components, or a pattern from an earlier feature, does the job, use it as it is, even if the picture looks a little different. That difference is not a request for a new component or a restyled one. If ours lacks something this ticket needs, extend it without changing the screens that already use it.
+1. **Use what we already have.** Where one of our components, or a pattern from an earlier feature, does the job, use it as it is, even if the picture looks a little different. That difference is not a request for a new component or a restyled one. If ours lacks something this ticket needs, extend it without changing the screens that already use it. Our components are in <the current library's folders and class prefix>. <The outdated library's folders and class prefix, with any exceptions> is outdated: build nothing new with it, even where it fits.
 2. **Follow the design for the rest**: what is on the page, where it sits, its order, wording, icons and states. Where we have nothing that fits, build it as close to the picture as you can.
 3. **Ask <the user's name> before you add, move or leave out anything** that is not under "Different on purpose", or when the design cannot work. Parts of a picture that this ticket does not mention belong to other tickets.
 4. **Compare before you finish.** Open the built page at the width the design was drawn for (<browser width of each layout, such as 1440 px, and 390 px for the phone pictures>) and check it against each one, side by side. Report every difference.
@@ -143,7 +147,7 @@ The prototype was made outside this codebase, without our component library or t
 ````
 
 ```markdown
-- [ ] Every part under "Use ours for" is built with what is named there, and nothing was added that repeats a component we have.
+- [ ] Every part under "Use ours for" is built with what is named there. Nothing new repeats a component we have, and nothing new uses the outdated library.
 - [ ] The built page has been compared with every picture below. The only differences are our own components and patterns, and the ones under "Different on purpose".
 ```
 
