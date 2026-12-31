@@ -67,7 +67,7 @@ Done when no question is left open.
 
 ### 4. Match
 
-For every part the tickets will build, find what we already have. Include the states no picture shows, such as loading and errors; those follow our patterns too. Start with the repo's own component library skill or doc (in Stratus, `contractors-cloud-spa/.claude/skills/ui-components/SKILL.md`; it still calls the `U` components preferred, and the list above overrules that), then look through the library itself and the features built most recently. Search by what a part does, since the prototype's name and look for it won't match ours. When several current ones fit, take the one our most recent builds use.
+For every part the tickets will build, find what we already have. Include the states no picture shows, such as loading and errors; those follow our patterns too. Start with the repo's own component library skill or doc (in Stratus, `contractors-cloud-spa/.claude/skills/ui-components/SKILL.md`), then look through the library itself and the features built most recently. Search by what a part does, since the prototype's name and look for it won't match ours. When several current ones fit, take the one our most recent builds use.
 
 Give each part one of:
 
